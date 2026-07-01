@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Generador de Firma Tazki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#111E4E;
+      --blue:#3E57B8;
+      --bg:#F5F7FB;
+      --border:#E3E7F0;
+      --text:#172033;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:"DM Sans",Arial,Helvetica,sans-serif;
+      line-height:1.35;
+    }
+    .page{max-width:1120px;margin:0 auto;padding:32px 20px 48px}
+    h1{margin:0 0 8px;font-size:32px;line-height:1.1;letter-spacing:-.03em;color:var(--navy)}
+    .subtitle{max-width:860px;margin:0 0 24px;color:#56617A;font-size:16px}
+    .steps-box{
+      max-width:860px;
+      margin:0 0 24px;
+      padding:16px 18px;
+      background:#FFFFFF;
+      border:1px solid var(--border);
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(17,30,78,.06);
+      color:#56617A;
+      font-size:15px;
+    }
+    .step{margin:0 0 8px;}
+    .step:last-child{margin-bottom:0;}
+    .step strong{color:var(--navy);}
+    .step a{color:#3E57B8;text-decoration:none;font-weight:700;}
+
+    .layout{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:22px;align-items:start}
+    .panel{background:#fff;border:1px solid var(--border);border-radius:28px;box-shadow:0 18px 60px rgba(17,30,78,.08);overflow:hidden}
+    .panel-header{padding:20px 22px;border-bottom:1px solid var(--border)}
+    .panel-header h2{margin:0;font-size:18px;color:var(--navy)}
+    .panel-body{padding:22px}
+    .form-grid{display:grid;gap:14px}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#33405C}
+    input,textarea{
+      width:100%;
+      border:1px solid #D7DDEA;
+      border-radius:14px;
+      padding:12px 13px;
+      font:inherit;
+      font-size:14px;
+      outline:none;
+      background:#fff;
+      color:#172033;
+    }
+    input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,87,184,.12)}
+    textarea{
+      min-height:190px;
+      resize:vertical;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+      font-size:12px;
+      line-height:1.45;
+      white-space:pre;
+    }
+    .hint{margin-top:6px;font-size:12px;color:#707A93}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    button{
+      border:0;
+      border-radius:999px;
+      padding:11px 16px;
+      font-family:inherit;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .primary{background:var(--navy);color:#fff;box-shadow:0 10px 22px rgba(17,30,78,.20)}
+    .secondary{background:#EEF2FF;color:var(--navy)}
+    .ghost{background:#fff;color:#4D5874;border:1px solid var(--border)}
+    .preview-wrap{padding:24px;overflow:auto}
+    .preview-bg{
+      min-width:700px;
+      padding:28px;
+      background:linear-gradient(135deg,#F7F9FE,#EEF2FF);
+      border:1px dashed #CAD2E5;
+      border-radius:22px;
+    }
+    .status{display:none;margin-top:12px;padding:10px 12px;border-radius:14px;font-size:13px;font-weight:700;background:#EDF8F2;color:#176A3A}
+    .status.show{display:block}
+    .notes{margin-top:22px;padding:16px 18px;border-radius:20px;background:#FFF8E8;border:1px solid #F3E2B8;color:#624A12;font-size:13px}
+    .notes strong{color:#43310A}
+    @media (max-width:900px){.layout{grid-template-columns:1fr}.preview-bg{min-width:680px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Generador de Firma Tazki</h1>
+    <div class="steps-box">
+      <div class="step"><strong>Paso 1</strong> - Envía tu foto a <a href="mailto:marketing@tazki.cl">marketing@tazki.cl</a> y confirma que esté cargada y lista para usar.</div>
+      <div class="step"><strong>Paso 2</strong> - Rellena tus datos.</div>
+      <div class="step"><strong>Paso 3</strong> - Copia la firma visual para Gmail o el HTML para HubSpot.</div>
+    </div>
+
+    <section class="layout">
+      <aside class="panel">
+        <div class="panel-header"><h2>Datos de la firma</h2></div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div>
+              <label for="fullName">Nombre completo</label>
+              <input id="fullName" type="text" value="Axel Concha" autocomplete="name">
+            </div>
+
+            <div>
+              <label for="role">Cargo</label>
+              <input id="role" type="text" value="Head of Revenue Ops">
+            </div>
+
+            <div>
+              <label for="email">Correo</label>
+              <input id="email" type="email" value="axel.concha@tazki.cl" autocomplete="email">
+              <div class="hint">La foto se asigna automáticamente desde el correo. Ejemplo: axel.concha@tazki.cl usa axelconcha.png.</div>
+            </div>
+
+            <div>
+              <label for="phone">Teléfono opcional</label>
+              <input id="phone" type="tel" value="" placeholder="+56 9 1234 5678" autocomplete="tel">
+              <div class="hint">Si queda vacío, no aparece en la firma.</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="copyRenderedBtn" type="button">Copiar firma visual</button>
+            <button class="secondary" id="copyBtn" type="button">Copiar HTML</button>
+            <button class="ghost" id="resetBtn" type="button">Restablecer</button>
+          </div>
+
+          <div id="status" class="status">Copiado.</div>
+
+          <div class="notes">
+            <strong>Uso recomendado:</strong> para Gmail usa <strong>Copiar firma visual</strong>. Para HubSpot usa <strong>Copiar HTML</strong>. El ícono de ubicación se inserta como PNG alojado en HubSpot. Las imágenes incluyen un parámetro de versión para forzar actualización cuando se vuelve a copiar la firma.
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-header"><h2>Vista previa</h2></div>
+        <div class="preview-wrap">
+          <div class="preview-bg">
+            <div id="signaturePreview"></div>
+          </div>
+        </div>
+
+        <div class="panel-header" style="border-top:1px solid var(--border);"><h2>HTML generado para HubSpot</h2></div>
+        <div class="panel-body">
+          <textarea id="htmlOutput" spellcheck="false" readonly></textarea>
+        </div>
+      </section>
+    </section>
+  </main>
+
+<script>
+  const PHOTO_BASE_URL = "https://50744593.fs1.hubspotusercontent-na1.net/hubfs/50744593/Firma/Fotos/transparente/";
+  const LOGO_URL = "https://50744593.fs1.hubspotusercontent-na1.net/hubfs/50744593/Firma/Tazki%20imagotipo%20white.png";
+  const MAP_ICON_URL = "https://50744593.fs1.hubspotusercontent-na1.net/hubfs/50744593/Firma/Fotos/transparente/map-pin-fill.png";
+  const ADDRESS = "Concilio Vaticano II 5820";
+  const WEBSITE_URL = "https://tazki.cl";
+  const CACHE_BUSTER = String(Date.now());
+
+  const defaults = {
+    fullName: "Axel Concha",
+    role: "Head of Revenue Ops",
+    email: "axel.concha@tazki.cl",
+    phone: ""
+  };
+
+  const preview = document.getElementById("signaturePreview");
+  const output = document.getElementById("htmlOutput");
+  const statusBox = document.getElementById("status");
+
+  function escapeHtml(value) {
+    return String(value || "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  function getValue(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+  function addCacheBuster(url) {
+    const separator = String(url).includes("?") ? "&" : "?";
+    return url + separator + "v=" + CACHE_BUSTER;
+  }
+
+  function normalizePhotoName(email) {
+    const localPart = String(email || "").split("@")[0] || "";
+    const cleanName = localPart
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[^a-z0-9]/g, "");
+
+    return cleanName ? cleanName + ".png" : "foto.png";
+  }
+
+  function getPhotoUrlFromEmail(email) {
+    return addCacheBuster(PHOTO_BASE_URL + normalizePhotoName(email));
+  }
+
+  function normalizePhoneHref(phone) {
+    return String(phone || "").replace(/[^\d+]/g, "");
+  }
+
+  function buildPhoneRow(phone) {
+    if (!phone) return "";
+    const safePhone = escapeHtml(phone);
+    const phoneHref = escapeHtml(normalizePhoneHref(phone));
+
+    return `
+        <tr>
+          <td colspan="2" style="padding-top:3px;color:#D8DEEE;font-size:13px;line-height:17px;font-weight:400;">
+            <a href="tel:${phoneHref}" style="color:#D8DEEE;text-decoration:none;">
+              ${safePhone}
+            </a>
+          </td>
+        </tr>`;
+  }
+
+  function buildSignatureHtml() {
+    const fullName = escapeHtml(getValue("fullName"));
+    const role = escapeHtml(getValue("role"));
+    const email = escapeHtml(getValue("email"));
+    const phone = getValue("phone");
+    const address = escapeHtml(ADDRESS);
+    const websiteUrl = escapeHtml(WEBSITE_URL);
+    const photoUrl = escapeHtml(getPhotoUrlFromEmail(getValue("email")));
+    const logoUrl = escapeHtml(addCacheBuster(LOGO_URL));
+    const mapIconUrl = escapeHtml(addCacheBuster(MAP_ICON_URL));
+    const phoneRow = buildPhoneRow(phone);
+
+    return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="width:616px;max-width:616px;border-collapse:separate;border-spacing:0;font-family:'DM Sans', Arial, Helvetica, sans-serif;">
+  <tr>
+    <td width="172" height="187" valign="top" bgcolor="#111E4E" style="width:172px;height:187px;background-color:#111E4E;border-radius:19px;padding:0;overflow:hidden;">
+      <img src="${photoUrl}" width="172" height="187" alt="${fullName}" style="display:block;width:172px;height:187px;object-fit:cover;object-position:center bottom;border:0;outline:none;text-decoration:none;">
+    </td>
+
+    <td width="11" style="width:11px;font-size:0;line-height:0;">&nbsp;</td>
+
+    <td width="433" valign="top" bgcolor="#111E4E" style="width:433px;background-color:#111E4E;border-radius:19px;padding:22px 27px 21px 27px;">
+      <table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;">
+        <tr>
+          <td valign="middle" align="left" style="padding:0;width:100%;">
+            <span style="display:inline-block;background-color:#FFFFFF;color:#3E57B8;border-radius:19px;padding:6px 14px;font-size:13px;line-height:16px;font-weight:600;white-space:nowrap;">
+              ${role}
+            </span>
+          </td>
+          <td valign="middle" align="right" style="padding:0;">
+            <a href="${websiteUrl}" target="_blank" style="text-decoration:none;border:0;">
+              <img src="${logoUrl}" width="104" alt="tazki" style="display:block;width:104px;height:auto;border:0;outline:none;text-decoration:none;">
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td colspan="2" style="height:34px;font-size:34px;line-height:34px;">&nbsp;</td>
+        </tr>
+
+        <tr>
+          <td colspan="2" style="padding:0;color:#FFFFFF;font-size:27px;line-height:30px;font-weight:600;letter-spacing:0.1px;">
+            ${fullName}
+          </td>
+        </tr>
+
+        <tr>
+          <td colspan="2" style="padding-top:6px;color:#D8DEEE;font-size:13px;line-height:17px;font-weight:400;">
+            <a href="mailto:${email}" style="color:#D8DEEE;text-decoration:none;">
+              ${email}
+            </a>
+          </td>
+        </tr>${phoneRow}
+
+        <tr>
+          <td colspan="2" style="padding-top:10px;color:#D8DEEE;font-size:13px;line-height:18px;font-weight:400;">
+            <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+              <tr>
+                <td width="14" valign="middle" style="width:14px;padding:0;">
+                  <img src="${mapIconUrl}" width="14" height="14" alt="" style="display:block;width:14px;height:14px;border:0;outline:none;text-decoration:none;">
+                </td>
+                <td valign="middle" style="padding:0 0 0 6px;color:#D8DEEE;font-size:13px;line-height:18px;font-weight:400;">
+                  ${address}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+  }
+
+  function render() {
+    const signatureHtml = buildSignatureHtml();
+    preview.innerHTML = signatureHtml;
+    output.value = signatureHtml;
+  }
+
+  function showStatus(message) {
+    statusBox.textContent = message;
+    statusBox.classList.add("show");
+    window.setTimeout(() => statusBox.classList.remove("show"), 2400);
+  }
+
+  async function copyText(text, message) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showStatus(message);
+    } catch (err) {
+      output.focus();
+      output.select();
+      document.execCommand("copy");
+      showStatus(message);
+    }
+  }
+
+  async function copyRenderedSignature() {
+    const html = buildSignatureHtml();
+    const blobHtml = new Blob([html], { type: "text/html" });
+    const blobText = new Blob([html], { type: "text/plain" });
+
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          "text/html": blobHtml,
+          "text/plain": blobText
+        })
+      ]);
+      showStatus("Firma visual copiada.");
+    } catch (err) {
+      await copyText(html, "No se pudo copiar visualmente; copié el HTML.");
+    }
+  }
+
+  ["fullName","role","email","phone"].forEach(id => {
+    document.getElementById(id).addEventListener("input", render);
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", () => copyText(output.value, "HTML copiado."));
+  document.getElementById("copyRenderedBtn").addEventListener("click", copyRenderedSignature);
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    Object.keys(defaults).forEach(id => {
+      document.getElementById(id).value = defaults[id];
+    });
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
