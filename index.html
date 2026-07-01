@@ -23,7 +23,7 @@
       font-family:"DM Sans",Arial,Helvetica,sans-serif;
       line-height:1.35;
     }
-    .page{max-width:1120px;margin:0 auto;padding:32px 20px 48px}
+    .page{max-width:1320px;margin:0 auto;padding:32px 20px 48px}
     h1{margin:0 0 8px;font-size:32px;line-height:1.1;letter-spacing:-.03em;color:var(--navy)}
     .subtitle{max-width:860px;margin:0 0 24px;color:#56617A;font-size:16px}
     .steps-box{
@@ -42,7 +42,7 @@
     .step strong{color:var(--navy);}
     .step a{color:#3E57B8;text-decoration:none;font-weight:700;}
 
-    .layout{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:22px;align-items:start}
+    .layout{display:grid;grid-template-columns:430px minmax(760px,1fr);gap:22px;align-items:start}
     .panel{background:#fff;border:1px solid var(--border);border-radius:28px;box-shadow:0 18px 60px rgba(17,30,78,.08);overflow:hidden}
     .panel-header{padding:20px 22px;border-bottom:1px solid var(--border)}
     .panel-header h2{margin:0;font-size:18px;color:var(--navy)}
@@ -104,7 +104,7 @@
     <div class="steps-box">
       <div class="step"><strong>Paso 1</strong> - Envía tu foto a <a href="mailto:marketing@tazki.cl">marketing@tazki.cl</a> y confirma que esté cargada y lista para usar.</div>
       <div class="step"><strong>Paso 2</strong> - Rellena tus datos.</div>
-      <div class="step"><strong>Paso 3</strong> - Copia la firma visual para Gmail o el HTML para HubSpot.</div>
+      <div class="step"><strong>Paso 3</strong> - Copia la firma visual para Gmail o el HTML para HubSpot. Esta versión corrige el borde inferior de la foto para que no quede espacio visible y amplía la vista previa para ver la firma completa sin scroll horizontal.</div>
     </div>
 
     <section class="layout">
@@ -250,8 +250,8 @@
 
     return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="width:616px;max-width:616px;border-collapse:separate;border-spacing:0;font-family:'DM Sans', Arial, Helvetica, sans-serif;">
   <tr>
-    <td width="172" height="187" valign="top" bgcolor="#111E4E" style="width:172px;height:187px;background-color:#111E4E;border-radius:19px;padding:0;overflow:hidden;">
-      <img src="${photoUrl}" width="172" height="187" alt="${fullName}" style="display:block;width:172px;height:187px;object-fit:cover;object-position:center bottom;border:0;outline:none;text-decoration:none;">
+    <td width="172" height="187" valign="bottom" bgcolor="#111E4E" style="width:172px;height:187px;background-color:#111E4E;border-radius:19px;padding:0;overflow:hidden;font-size:0;line-height:0;vertical-align:bottom;">
+      <img src="${photoUrl}" width="176" height="191" alt="${fullName}" style="display:block;width:176px;height:191px;object-fit:cover;object-position:center bottom;border:0;outline:none;text-decoration:none;margin:0 0 -4px -2px;font-size:0;line-height:0;">
     </td>
 
     <td width="11" style="width:11px;font-size:0;line-height:0;">&nbsp;</td>
