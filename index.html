@@ -118,14 +118,14 @@
             </div>
 
             <div>
-              <label for="role">Rol aqui</label>
-              <input id="role" type="text" value="Rol">
+              <label for="role">Cargo</label>
+              <input id="role" type="text" value="Role Aqui">
             </div>
 
             <div>
               <label for="email">Correo</label>
-              <input id="email" type="email" value="correo@tazki.cl" autocomplete="email">
-              <div class="hint">La foto se asigna automáticamente desde el correo. Ejemplo: nombre.apellido@tazki.cl usa nombreapellido.png.</div>
+              <input id="email" type="email" value="tazker@tazki.cl" autocomplete="email">
+              <div class="hint">La foto se asigna automáticamente desde el correo. Ejemplo: nombre.apellido@tazki.cl usa nombreapellido.</div>
             </div>
 
             <div>
@@ -174,9 +174,9 @@
   const CACHE_BUSTER = String(Date.now());
 
   const defaults = {
-    fullName: "Nombre completo",
-    role: "Rol aquí",
-    email: "correo@tazki.cl",
+    fullName: "Nombre Completo",
+    role: "Role Aquí",
+    email: "tazker@tazki.cl",
     phone: ""
   };
 
@@ -207,7 +207,7 @@
     const cleanName = localPart
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]/g, "");
 
     return cleanName ? cleanName + ".png" : "foto.png";
